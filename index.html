@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<!-- © 2026 GEG 화성(깊이 e끌림) · 김수경 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>6학년 영어 스튜디오 📘</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF9F0;--card:#fff;--apricot:#F6B17A;--apricot-soft:#FFE9D6;--sage:#7FB069;--sage-soft:#E6F0DD;--sky:#8FC1DA;--sky-soft:#E2F0F6;--amber:#E8A33D;--ink:#5A4632;--ink-soft:#9A8A77;--line:#F0E4D4;--plum:#8E7CC3;--plum-soft:#EDE7F6;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--cream);font-family:'Jua','Noto Sans KR',sans-serif;color:var(--ink)}
+button{font-family:inherit;cursor:pointer;border:none}
+[onclick]{cursor:pointer;user-select:none}
+.en{letter-spacing:.5px}
+#fit{position:fixed;inset:0;overflow:hidden;background:var(--cream);display:flex;justify-content:center}
+#stage{width:100%;max-width:1180px;height:100%;background:var(--cream);display:flex;flex-direction:column;overflow:hidden;user-select:none;position:relative}
+input,textarea,select{user-select:text}
+.top{display:flex;align-items:center;justify-content:space-between;padding:9px 26px;background:#fff;border-bottom:3px solid var(--apricot-soft);flex-shrink:0}
+.brand{font-size:22px;display:flex;gap:6px;align-items:center}
+.top-r{display:flex;gap:10px;align-items:center}
+.who{font-size:22px;color:var(--ink-soft)}
+.seeds{background:#FFF3E2;border:3px solid var(--apricot);border-radius:99px;padding:7px 18px;font-size:22px;color:var(--amber);white-space:nowrap}
+.spk{background:var(--sky-soft);color:var(--sky);border-radius:50%;width:46px;height:46px;font-size:22px}
+.prog{display:flex;gap:6px;padding:8px 26px;background:#fff;border-bottom:2px solid var(--line);flex-shrink:0}
+.dot{flex:1;height:10px;border-radius:99px;background:var(--line)}
+.dot.on{background:var(--sage)}.dot.cur{background:var(--apricot)}
+main{flex:1;overflow:auto;padding:16px 30px;display:flex;flex-direction:column;gap:12px}
+.h1{font-size:29px}
+.sub{font-size:22px;color:var(--ink-soft)}
+.inquiry{background:var(--plum-soft);border:3px solid var(--plum);border-radius:16px;padding:10px 18px;flex-shrink:0}
+.inquiry .en{font-size:23px;color:var(--plum)}
+.inquiry .ko{font-size:18px;color:var(--ink-soft)}
+.center{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:6px 0}
+.btn{background:var(--sage);color:#fff;border-radius:99px;padding:12px 28px;font-size:24px}
+.btn.soft{background:var(--apricot-soft);color:var(--amber)}
+.btn.sky{background:var(--sky);color:#fff}
+.btn.plum{background:var(--plum);color:#fff}
+.btn.sm{font-size:19px;padding:9px 18px}
+.btn:disabled{opacity:.5;cursor:default}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-shrink:0;padding-top:6px}
+.nav .btn{font-size:21px;padding:10px 24px}
+.select{font-family:inherit;font-size:30px;padding:14px 24px;border:3px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);min-width:300px;text-align:center}
+.themegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;width:100%}
+.theme{background:#fff;border:3px solid var(--line);border-radius:18px;padding:16px;font-size:22px;text-align:left;display:flex;gap:10px;align-items:center}
+.theme.sel{border-color:var(--sage);background:var(--sage-soft)}
+.theme .ic{font-size:30px}
+/* discover */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:100%;max-width:760px}
+.word{background:#fff;border:3px solid var(--sky-soft);border-radius:16px;padding:16px;text-align:center}
+.word .w{font-size:26px;color:var(--sky);letter-spacing:.5px}
+.word .k{font-size:18px;color:var(--ink-soft)}
+.word .ex{font-size:18px;color:var(--sage);margin-top:8px;line-height:1.35;display:none}
+.word.open .ex{display:block}
+/* build */
+.bigsent{background:#fff;border:4px solid var(--apricot);border-radius:24px;padding:24px;text-align:center;max-width:680px;width:100%}
+.bigsent .en{font-size:34px}
+.bigsent .ko{font-size:20px;color:var(--ink-soft);margin-top:6px}
+.slots{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.slotb{background:var(--sky-soft);color:var(--ink);border:3px solid var(--sky);border-radius:14px;padding:9px 16px;font-size:22px}
+.slotb.sel{background:var(--sage-soft);border-color:var(--sage)}
+/* write scaffold */
+.scaf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;max-width:840px}
+.scafc{background:#fff;border:3px solid var(--line);border-radius:16px;padding:12px}
+.scaft{font-size:16px;color:var(--plum);font-weight:900}
+.scafq{font-size:19px;margin:4px 0 8px}
+.chip{background:var(--plum-soft);color:var(--plum);border:2px solid var(--plum);border-radius:12px;padding:7px 12px;font-size:17px}
+.para{width:100%;max-width:840px;height:150px;border:3px solid var(--line);border-radius:18px;padding:16px 18px;font-family:inherit;font-size:22px;color:var(--ink);resize:none;line-height:1.5}
+.para:focus{outline:none;border-color:var(--sage)}
+.wtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.count2{font-size:17px;color:var(--ink-soft)}
+/* feedback */
+.fb{background:#fff;border:3px solid var(--sage);border-radius:20px;padding:18px 20px;width:100%;max-width:840px;display:flex;flex-direction:column;gap:8px}
+.fblvl{font-size:26px}
+.fbrow{font-size:20px}
+.fbrow b{color:var(--sage)}
+.fbnudge{background:var(--sage-soft);border-radius:12px;padding:10px 14px;font-size:20px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{border-radius:99px;padding:5px 12px;font-size:16px;border:2px solid var(--line);color:var(--ink-soft)}
+.tag.on{background:var(--sage-soft);border-color:var(--sage);color:var(--sage)}
+/* rubric */
+.rubric{width:100%;max-width:760px;display:flex;flex-direction:column;gap:10px}
+.rub{display:flex;gap:12px;align-items:center;background:#fff;border:3px solid var(--line);border-radius:14px;padding:12px 16px;font-size:20px}
+.rub .lt{width:22px;height:22px;border-radius:50%;background:var(--line);flex-shrink:0}
+.rub.on{border-color:var(--sage)}.rub.on .lt{background:var(--sage)}
+.cmp{display:flex;gap:12px;width:100%;max-width:840px;flex-wrap:wrap}
+.cmpc{flex:1;min-width:260px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:14px}
+.cmpc.after{border-color:var(--sage);background:var(--sage-soft)}
+.cmpl{font-size:17px;color:var(--ink-soft);margin-bottom:6px}
+.cmpt{font-size:21px;line-height:1.4}
+/* deep thinking guard */
+.guard{position:absolute;inset:0;background:rgba(255,249,240,.94);backdrop-filter:blur(4px);z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+.guard.on{display:flex}
+.guard .gic{font-size:88px}
+.guard .gt{font-size:34px;letter-spacing:2px}
+.guard .gp{font-size:24px;color:var(--ink-soft)}
+.guard .gpko{font-size:19px;color:var(--ink-soft)}
+.gbar{width:320px;max-width:80%;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--sage);width:0;transition:width 1s linear}
+.guard.see .gt{color:var(--sky)} .guard.think .gt{color:var(--plum)} .guard.wonder .gt{color:var(--apricot)}
+/* buddy */
+.buddy{display:flex;gap:10px;align-items:flex-start;flex-shrink:0}
+.mascotSvg{width:52px;height:52px;flex-shrink:0}
+.bubble{background:#fff;border:3px solid var(--apricot-soft);border-radius:8px 16px 16px 16px;padding:7px 40px 7px 14px;position:relative}
+.ben{font-size:20px}.bko{font-size:16px;color:var(--ink-soft)}
+.bspk{position:absolute;right:6px;top:6px;background:var(--sky-soft);color:var(--sky);border-radius:50%;width:28px;height:28px;font-size:14px}
+/* toast/overlay */
+.burst{position:fixed;font-size:38px;z-index:70;pointer-events:none;animation:burst 1.4s ease-out forwards}
+@keyframes burst{0%{transform:translateY(0) scale(.4);opacity:0}20%{opacity:1}100%{transform:translateY(-120px) scale(1.2) rotate(16deg);opacity:0}}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(90px);background:var(--sage);color:#fff;padding:13px 26px;border-radius:99px;font-size:21px;opacity:0;transition:.3s;z-index:90;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.overlay{position:fixed;inset:0;background:rgba(90,70,50,.4);display:none;align-items:center;justify-content:center;z-index:95;padding:20px}
+.overlay.show{display:flex}
+.sheet{background:#fff;border-radius:24px;padding:26px;max-width:520px;width:100%}
+.sheet h3{font-size:23px;margin-bottom:8px}
+.sheet .desc{font-size:16px;color:var(--ink-soft)}
+.sheet input{width:100%;border:3px solid var(--line);border-radius:12px;padding:11px;font-family:inherit;font-size:17px;margin-top:10px}
+.sheet .srow{display:flex;gap:10px;margin-top:16px}.sheet .srow button{flex:1;border-radius:99px;padding:13px;font-size:19px}
+.demoNote{background:var(--sky-soft);border:2px dashed var(--sky);border-radius:14px;padding:8px 16px;font-size:18px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+  <div class="top">
+    <div class="brand">📘 6학년 영어 스튜디오</div>
+    <div class="top-r"><span class="who" id="who"></span><span class="seeds" id="seeds">🌱 0</span><button class="spk" id="spk" onclick="toggleSpk()">🔊</button></div>
+  </div>
+  <div class="prog" id="prog"></div>
+  <main id="main"></main>
+  <div class="guard" id="guard"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <h3>⚙️ 선생님 설정</h3>
+    <p class="desc">시트 사본을 만들고 받은 주소(/exec)를 붙여넣으면, 우리 반 이름과 학생이 쓴 문단·다시 쓴 글·성장 체크가 저장돼요.</p>
+    <input id="gasInput" placeholder="https://script.google.com/macros/s/.../exec">
+    <div class="srow"><button class="btn soft" onclick="closeSettings()">닫기</button><button class="btn" onclick="saveSettings()">🔗 연결하기</button></div>
+    <div id="linkArea" style="display:none;margin-top:14px">
+      <p class="desc">학생용 입장 주소 — 학생은 ⚙️ 없이 이름만 골라 입장해요.</p>
+      <input id="linkOut" readonly>
+      <button class="btn sky" style="width:100%;margin-top:10px" onclick="copyLink()">📋 학생용 주소 복사</button>
+    </div>
+    <p class="desc" style="margin-top:12px;text-align:center">개발자 · 김수경</p>
+  </div>
+</div>
+<script>
+/* ===== 5·6학년 자기표현 주제 (교과서·2022개정 권장 언어형식) ===== */
+const THEMES={
+ "나의 꿈":{icon:"🌟",inquiry:"Who do I want to be?",inquiryKo:"나는 어떤 사람이 되고 싶나요?",
+   words:[["dream","꿈","I have a big dream."],["future","미래","Think about your future."],["goal","목표","Set a clear goal."],["reason","이유","Tell me the reason."],["proud","자랑스러운","I'm proud of my dream."],["hope","희망","I hope to travel."],["job","직업","What job do you want?"],["effort","노력","Success needs effort."],["become","~이 되다","I want to become a leader."],["believe","믿다","I believe in myself."],["succeed","성공하다","You will succeed someday."],["challenge","도전","I like a challenge."],["wish","소원","My wish is to help others."],["work","일하다","I will work hard."],["study","공부하다","I study every night."],["learn","배우다","I learn something new."],["world","세계","I want to see the world."],["teach","가르치다","Teachers teach us."],["create","만들다","I want to create art."],["brave","용감한","Be brave and try."],["smart","똑똑한","She is very smart."],["artist","예술가","An artist draws pictures."],["nurse","간호사","A nurse helps sick people."],["inventor","발명가","An inventor makes new things."],["leader","지도자","A good leader listens."],["help","돕다","I want to help people."]],
+   frame:{en:"I want to be a ___.",ko:"나는 ___이 되고 싶어.",slots:[["teacher","교사"],["doctor","의사"],["scientist","과학자"],["cook","요리사"],["designer","디자이너"],["vet","수의사"],["pilot","조종사"],["singer","가수"],["writer","작가"],["police officer","경찰관"]]},
+   see:"이 사람은 무엇을 하고 있나요?",think:"이 일을 하려면 무엇이 필요할까요?",wonder:"이 일은 왜 소중할까요?",
+   scaffold:[{t:"WHAT",q:"What do I want to be? (되고 싶은 것?)",hint:"I want to be a "},{t:"WHY",q:"Why do I think so? (그 이유?)",hint:"Because I like "},{t:"HOW",q:"How will I try? (나의 다짐?)",hint:"I will study hard to "}]},
+ "지난 일":{icon:"📸",inquiry:"What did I do?",inquiryKo:"나는 지난날 무엇을 했나요?",
+   words:[["yesterday","어제","I read a book yesterday."],["visited","방문했다","I visited my aunt."],["fun","재미있는","It was so much fun."],["ago","~전에","Two days ago, it rained."],["memory","추억","It's a good memory."],["last","지난","Last weekend was busy."],["trip","여행","We went on a trip."],["enjoyed","즐겼다","I enjoyed the game."],["exciting","신나는","It was exciting."],["place","장소","It was a nice place."],["moment","순간","It was a happy moment."],["together","함께","We played together."],["surprise","놀라움","It was a big surprise."],["went","갔다","I went to the zoo."],["saw","보았다","I saw a lion."],["ate","먹었다","We ate pizza."],["made","만들었다","I made a cake."],["happy","행복한","I felt happy."],["vacation","방학","Vacation was great."],["festival","축제","We had a festival."],["museum","박물관","I went to the museum."],["beach","해변","We swam at the beach."],["park","공원","We walked in the park."],["funny","웃긴","It was so funny."],["tired","피곤한","I was tired but happy."],["photo","사진","I took many photos."]],
+   frame:{en:"I ___ yesterday.",ko:"나는 어제 ___.",slots:[["played soccer","축구를 했어"],["watched a movie","영화를 봤어"],["visited my aunt","이모를 찾아뵀어"],["cleaned my room","방을 청소했어"],["read a book","책을 읽었어"],["went camping","캠핑을 갔어"],["met my friends","친구를 만났어"],["took photos","사진을 찍었어"],["made cookies","쿠키를 만들었어"],["rode my bike","자전거를 탔어"]]},
+   see:"이 사람은 무엇을 했나요?",think:"그때 기분은 어땠을까요?",wonder:"왜 기억에 남을까요?",
+   scaffold:[{t:"WHAT",q:"What did I do? (한 일?)",hint:"Yesterday, I "},{t:"WHY",q:"How was it? Why? (어땠나요?)",hint:"Because it was "},{t:"HOW",q:"What next? (다음엔?)",hint:"Next time, I will "}]},
+ "나의 계획":{icon:"🗓️",inquiry:"What will I do?",inquiryKo:"나는 무엇을 할 계획인가요?",
+   words:[["plan","계획","What is your plan?"],["weekend","주말","I'm free this weekend."],["together","함께","Let's do it together."],["ready","준비된","I'm ready to start."],["first","먼저","First, I will pack."],["next","다음","What's next?"],["soon","곧","It will start soon."],["prepare","준비하다","I prepare for the trip."],["decide","정하다","I decide my own plan."],["join","함께하다","I will join the club."],["future","미래","I plan for my future."],["promise","약속","I keep my promise."],["hope","희망","I hope it goes well."],["will","~할 것이다","I will try my best."],["tomorrow","내일","See you tomorrow."],["travel","여행하다","I will travel to Jeju."],["practice","연습하다","I will practice piano."],["visit","방문하다","I will visit my grandma."],["finish","끝내다","I will finish my book."],["start","시작하다","I will start today."],["save","모으다","I will save my money."],["change","바꾸다","I want to change a habit."],["goal","목표","My goal is clear."],["step","단계","One step at a time."],["idea","생각","I have a good idea."],["try","노력하다","I will try again."]],
+   frame:{en:"I'm going to ___.",ko:"나는 ___ 거야.",slots:[["go camping","캠핑을 갈"],["read a book","책을 읽을"],["help my mom","엄마를 도울"],["play soccer","축구를 할"],["visit my grandma","할머니를 찾아뵐"],["learn to swim","수영을 배울"],["join a club","동아리에 들"],["draw a picture","그림을 그릴"],["clean the park","공원을 청소할"],["write a diary","일기를 쓸"]]},
+   see:"이 사람은 무엇을 준비하나요?",think:"왜 이 계획을 세웠을까요?",wonder:"계획을 지키면 무엇이 좋아질까요?",
+   scaffold:[{t:"WHAT",q:"What's my plan? (내 계획?)",hint:"I'm going to "},{t:"WHY",q:"Why? (그 이유?)",hint:"Because I want to "},{t:"HOW",q:"How will I do it? (어떻게?)",hint:"First, I will "}]},
+ "내가 잘하는 것":{icon:"💪",inquiry:"What am I good at?",inquiryKo:"나는 무엇을 잘하나요?",
+   words:[["good","잘하는","I'm good at math."],["practice","연습","I practice every day."],["better","더 잘하는","I'm getting better."],["favorite","가장 좋아하는","It's my favorite."],["example","예시","Give me an example."],["skill","실력","My skill is growing."],["effort","노력","Effort makes me better."],["talent","재능","You have a talent."],["focus","집중","I focus on my work."],["improve","향상되다","I want to improve."],["enjoy","즐기다","I enjoy drawing."],["proud","자랑스러운","I'm proud of my work."],["challenge","도전","I like a challenge."],["sport","운동","Sport is fun."],["art","미술","I love art class."],["music","음악","Music makes me happy."],["team","팀","We are a good team."],["win","이기다","We can win together."],["fast","빠른","I am a fast runner."],["strong","힘센","I am getting strong."],["creative","창의적인","She is creative."],["careful","조심스러운","Be careful and slow."],["patient","참을성 있는","A teacher is patient."],["confident","자신 있는","I feel confident."],["learn","배우다","I learn from mistakes."],["hobby","취미","Drawing is my hobby."]],
+   frame:{en:"I'm good at ___.",ko:"나는 ___을 잘해.",slots:[["running","달리기"],["singing","노래"],["drawing","그림"],["math","수학"],["swimming","수영"],["dancing","춤"],["cooking","요리"],["playing soccer","축구"],["telling jokes","농담"],["solving puzzles","퍼즐 풀기"]]},
+   see:"이 사람의 표정은 어떤가요?",think:"어떻게 이걸 잘하게 되었을까요?",wonder:"잘하는 것을 어디에 쓸 수 있을까요?",
+   scaffold:[{t:"WHAT",q:"What am I good at? (잘하는 것?)",hint:"I'm good at "},{t:"WHY",q:"How did I get good? (어떻게?)",hint:"Because I practice "},{t:"HOW",q:"What's my goal? (나의 다짐?)",hint:"I will keep "}]},
+ "건강한 생활":{icon:"🍎",inquiry:"How do I stay healthy?",inquiryKo:"나는 어떻게 건강을 지키나요?",
+   words:[["healthy","건강한","I want to be healthy."],["exercise","운동","I exercise every day."],["sleep","잠","Get enough sleep."],["should","~해야 한다","You should drink water."],["habit","습관","It's a good habit."],["energy","기운","I have lots of energy."],["vegetable","채소","Eat your vegetables."],["water","물","Drink plenty of water."],["rest","휴식","Your body needs rest."],["strong","튼튼한","Exercise makes me strong."],["breakfast","아침밥","Breakfast is important."],["clean","깨끗한","Keep your hands clean."],["stretch","스트레칭","I stretch in the morning."],["fruit","과일","I eat fruit every day."],["milk","우유","Milk is good for you."],["walk","걷다","I walk to school."],["run","달리다","I run in the park."],["wash","씻다","Wash your hands often."],["teeth","이","Brush your teeth."],["doctor","의사","The doctor helps us."],["sick","아픈","I feel sick today."],["fresh","신선한","Eat fresh food."],["active","활동적인","Be active every day."],["relax","쉬다","I relax on weekends."],["sugar","설탕","Too much sugar is bad."],["smile","미소","A smile keeps me happy."]],
+   frame:{en:"I should ___.",ko:"나는 ___ 해야 해.",slots:[["exercise every day","매일 운동"],["eat vegetables","채소를 먹어야"],["drink water","물을 마셔야"],["sleep early","일찍 자야"],["wash my hands","손을 씻어야"],["eat breakfast","아침을 먹어야"],["take a walk","산책을 해야"],["stretch often","자주 스트레칭"],["brush my teeth","이를 닦아야"],["go to bed early","일찍 잠자리에"]]},
+   see:"이 사람은 무엇을 하고 있나요?",think:"이 습관은 몸에 어떤 도움이 될까요?",wonder:"나는 어떤 습관을 바꿀 수 있을까요?",
+   scaffold:[{t:"WHAT",q:"What should I do? (건강 습관?)",hint:"I should "},{t:"WHY",q:"Why should I? (왜?)",hint:"Because it "},{t:"HOW",q:"What will I do from today? (오늘부터?)",hint:"From today, I will "}]},
+ "우리를 위한 일":{icon:"🌏",inquiry:"How can I help?",inquiryKo:"나는 우리를 위해 무엇을 할 수 있나요?",
+   words:[["help","돕다","I want to help others."],["community","공동체","Join your community."],["clean","깨끗한","Keep our class clean."],["share","나누다","Let's share together."],["care","보살피다","We care for our Earth."],["kind","친절한","Be kind to everyone."],["respect","존중","We respect each other."],["protect","보호하다","We protect nature."],["recycle","재활용","Please recycle cans."],["save","아끼다","Save energy at home."],["volunteer","봉사","I want to volunteer."],["together","함께","Together we are strong."],["neighbor","이웃","Help your neighbors."],["earth","지구","We live on Earth."],["nature","자연","I love nature."],["tree","나무","Let's plant a tree."],["animal","동물","Animals are our friends."],["peace","평화","We all want peace."],["friend","친구","A friend helps you."],["thank","감사하다","Thank your helpers."],["polite","예의 바른","Be polite to others."],["honest","정직한","Always be honest."],["fair","공정한","Play a fair game."],["rule","규칙","We follow the rules."],["trash","쓰레기","Pick up the trash."],["water","물","Don't waste water."]],
+   frame:{en:"I will ___.",ko:"나는 ___ 거야.",slots:[["help my friends","친구를 도울"],["clean our class","교실을 청소할"],["save water","물을 아낄"],["share my snack","간식을 나눌"],["pick up trash","쓰레기를 주울"],["recycle paper","종이를 재활용할"],["plant a tree","나무를 심을"],["hold the door","문을 잡아줄"],["turn off the lights","불을 끌"],["be kind to others","남에게 친절할"]]},
+   see:"사람들은 무엇을 함께 하나요?",think:"이 일은 누구에게 도움이 될까요?",wonder:"작은 실천이 모이면 무엇이 달라질까요?",
+   scaffold:[{t:"WHAT",q:"What will I do? (할 일?)",hint:"I will "},{t:"WHY",q:"Why is it important? (왜 중요?)",hint:"Because we can "},{t:"HOW",q:"What will I do from today? (오늘부터?)",hint:"From today, I will "}]},
+ "특별한 날":{icon:"🎂",inquiry:"What's my special day?",inquiryKo:"나에게 특별한 날은 언제인가요?",
+   words:[["birthday","생일","When is your birthday?"],["special","특별한","It's a special day."],["invite","초대하다","I'll invite my friends."],["gift","선물","Thank you for the gift."],["celebrate","축하하다","Let's celebrate together."],["party","파티","We had a fun party."],["candle","촛불","Blow out the candles."],["surprise","놀람","It was a surprise party."],["wish","소원","Make a wish!"],["together","함께","We celebrate together."],["holiday","휴일","It's a holiday today."],["happy","행복한","It was a happy day."],["memory","추억","It's a sweet memory."],["cake","케이크","The cake is delicious."],["friend","친구","My friends came over."],["family","가족","My family was there."],["card","카드","I got a birthday card."],["balloon","풍선","We had many balloons."],["song","노래","We sang a song."],["dance","춤","We danced all night."],["smile","미소","Everyone had a smile."],["laugh","웃다","We laughed a lot."],["enjoy","즐기다","I enjoyed the day."],["thank","감사하다","I want to thank them."],["remember","기억하다","I will remember it."],["year","해","Once a year!"]],
+   frame:{en:"My birthday is in ___.",ko:"내 생일은 ___이야.",slots:[["January","1월"],["February","2월"],["March","3월"],["May","5월"],["July","7월"],["August","8월"],["September","9월"],["October","10월"],["November","11월"],["December","12월"]]},
+   see:"이 날은 어떤 날인가요?",think:"이 날을 왜 특별하게 느낄까요?",wonder:"이 날을 어떻게 보내고 싶나요?",
+   scaffold:[{t:"WHAT",q:"When is my special day? (특별한 날?)",hint:"My birthday is in "},{t:"WHY",q:"Why is it special? (왜 특별?)",hint:"Because I "},{t:"HOW",q:"How will I spend it? (어떻게?)",hint:"I'm going to "}]}
+};
+const TKEYS=Object.keys(THEMES);
+const STEPS=["입장","낱말 만나기","문장 만들기","문단 쓰기","성장 체크"];
+const S={step:0,name:"",theme:TKEYS[0],seeds:0,pidx:0,slot:0,draft1:{},draft2:{},result:null,editing:1,rubric:{}};
+let GAS_URL=lsGet("es6_gas")||"";
+let isStudent=false;
+(function(){var m=(location.hash||"").match(/[#&]c=([^&]+)/);if(m){GAS_URL=decodeURIComponent(m[1]);isStudent=true;}})();
+/* 시트 웹앱 안에서 열렸는지 자동 감지 — 웹앱이면 내부 통로로 데이터를 주고받아요 */
+const IN_APP=(typeof google!=="undefined"&&google.script&&google.script.run)?true:false;
+function connected(){return IN_APP||!!GAS_URL;}
+function entryLink(){return location.origin+location.pathname+"#c="+encodeURIComponent(GAS_URL);}
+function copyLink(){try{navigator.clipboard.writeText(entryLink());}catch(e){}toast("학생용 주소를 복사했어요");}
+const _mem={};
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return _mem[k]||null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){_mem[k]=v;}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){delete _mem[k];}}
+/* 체험 모드 — 학생별 진행 상태를 이 기기에 저장해 이어하기 지원 */
+function progKey(){return "progress:es6:"+S.name;}
+function saveProgress(){if(connected()||!S.name)return;try{lsSet(progKey(),JSON.stringify({step:S.step,theme:S.theme,slot:S.slot,editing:S.editing,seeds:S.seeds,draft1:S.draft1,draft2:S.draft2,rubric:S.rubric}));}catch(e){}}
+let _pt=null;function saveProgressSoon(){clearTimeout(_pt);_pt=setTimeout(saveProgress,400);}
+function loadProgress(){if(connected()||!S.name)return null;const v=lsGet(progKey());if(!v)return null;try{return JSON.parse(v);}catch(e){return null;}}
+function clearProgress(){if(S.name)lsDel(progKey());}
+const $=s=>document.querySelector(s);
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function th(){return THEMES[S.theme];}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}
+function grow(n,m){S.seeds+=n;$("#seeds").textContent="🌱 "+S.seeds;if(m)toast(m);}
+function celebrate(){var ico=["⭐","💖","🌸","🌟","🎉","💛"];for(var i=0;i<16;i++){(function(j){var s=document.createElement("span");s.className="burst";s.textContent=ico[j%ico.length];s.style.left=(8+Math.random()*84)+"%";s.style.top=(18+Math.random()*44)+"%";s.style.animationDelay=(Math.random()*0.35)+"s";document.body.appendChild(s);setTimeout(function(){s.remove();},1600);})(i);}}
+/* 음성 */
+let VOICES=[],enVoice=null;
+function loadVoices(){VOICES=speechSynthesis.getVoices();enVoice=VOICES.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Natural|Samantha|Aria/i.test(v.name))||VOICES.find(v=>/en[-_]US/i.test(v.lang))||VOICES.find(v=>/^en/i.test(v.lang))||null;}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;setInterval(()=>{if(speechSynthesis.paused)speechSynthesis.resume();},4000);}
+function speakText(t){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;if(!enVoice)loadVoices();if(enVoice)u.voice=enVoice;speechSynthesis.speak(u);},70);}catch(e){}}
+let speakerOn=true;
+function toggleSpk(){speakerOn=!speakerOn;var b=$("#spk");if(b)b.textContent=speakerOn?"🔊":"🔇";if(!speakerOn&&"speechSynthesis" in window)speechSynthesis.cancel();}
+function autoSpeak(t){if(speakerOn)speakText(t);}
+/* GAS */
+async function gas(action,payload){
+  const req=Object.assign({action},payload||{});
+  if(IN_APP){return new Promise(res=>{try{google.script.run.withSuccessHandler(j=>res(j&&j.success?j.data:null)).withFailureHandler(()=>res(null)).api(req);}catch(e){res(null);}});}
+  if(!GAS_URL){if(action==="saveRecord")toast("선생님이 구글 시트를 연결하면 저장돼요");return null;}
+  try{const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(req)});const j=await r.json();return j.success?j.data:null;}catch(e){return null;}}
+/* 시트에서 주제·낱말·문장틀을 불러와요(시트가 비어 있으면 앱 기본 내용을 그대로 사용) */
+let THEMES_SYNCED=false;
+async function syncThemes(){
+  if(THEMES_SYNCED||!connected())return;
+  const t=await gas("getThemes",{defaults:THEMES});
+  THEMES_SYNCED=true;
+  if(t&&typeof t==="object"&&Object.keys(t).length){
+    Object.keys(THEMES).forEach(k=>{delete THEMES[k];});
+    Object.assign(THEMES,t);
+    TKEYS.length=0;Object.keys(THEMES).forEach(k=>TKEYS.push(k));
+    if(!THEMES[S.theme])S.theme=TKEYS[0];
+  }
+}
+function nowStr(){return new Date().toLocaleString('ko-KR');}
+/* 진행/이동 */
+function renderProg(){$("#prog").innerHTML=STEPS.map((_,i)=>`<div class="dot ${i<S.step?'on':''} ${i===S.step?'cur':''}"></div>`).join("");}
+function setStep(n){S.step=Math.max(0,Math.min(STEPS.length-1,n));renderProg();render();saveProgress();}
+function go(d){setStep(S.step+d);}
+const DISP=[stStart,stDiscover,stBuild,stWrite,stReflect];
+function render(){$("#who").textContent=S.name?("👦 "+S.name):"";renderProg();DISP[S.step]($("#main"));}
+function inquiryBar(){const t=th();return `<div class="inquiry"><span class="en">🔎 ${t.inquiry}</span> <span class="ko">(${t.inquiryKo})</span></div>`;}
+/* ===== Deep Thinking Guard (See–Think–Wonder) ===== */
+function runGuard(cb){
+  const t=th();const g=$("#guard");
+  const stages=[{c:"see",ic:"👀",tt:"SEE",p:"자세히 봐요.",ko:t.see},
+                {c:"think",ic:"🧠",tt:"THINK",p:"무엇을 뜻할까요?",ko:t.think},
+                {c:"wonder",ic:"💭",tt:"WONDER",p:"왜 그럴까요?",ko:t.wonder}];
+  let i=0;g.className="guard on";
+  function show(){const s=stages[i];g.className="guard on "+s.c;
+    g.innerHTML=`<div class="gic">${s.ic}</div><div class="gt en">${s.tt}</div><div class="gp">${s.p}</div><div class="gpko">"${s.ko}"</div><div class="gbar"><i id="gbar"></i></div>`;
+    setTimeout(()=>{const b=$("#gbar");if(b)b.style.width="100%";},50);
+    autoSpeak(s.tt);
+    setTimeout(()=>{i++;if(i<stages.length)show();else{g.className="guard";cb&&cb();}},2200);
+  }
+  show();
+}
+/* 0) 입장 */
+async function stStart(m){
+  await syncThemes();
+  m.innerHTML=`<div class="h1">Hello! 👋</div><div class="sub">6학년 영어 스튜디오 — 오늘은 내 생각을 영어로 표현해요.</div>
+  <div class="center">
+    ${connected()?"":'<div class="demoNote">지금은 체험 모드예요 — 진행 내용은 이 기기에 저장되어, 나중에 이어서 할 수 있어요.</div>'}
+    <div style="font-size:22px">주제를 골라요</div>
+    <div class="themegrid">${TKEYS.map(k=>`<button class="theme ${k===S.theme?'sel':''}" onclick="pickTheme('${k}')"><span class="ic">${THEMES[k].icon}</span> ${k}</button>`).join("")}</div>
+    <div style="font-size:22px;margin-top:6px">이름을 골라요</div>
+    <select class="select" id="nameSel"><option value="">— 이름 선택 —</option></select>
+    <button class="btn" onclick="startGo()" style="font-size:26px;padding:14px 34px">시작하기 ▶</button>
+    ${(isStudent||IN_APP)?"":'<button class="btn soft sm" onclick="openSettings()">⚙️ 선생님 설정</button>'}
+  </div>`;
+  const sel=$("#nameSel");let names=await gas("getNames");
+  if(!names||!names.length){names=[];for(let i=1;i<=30;i++)names.push("학생"+i);}
+  names.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;sel.appendChild(o);});
+}
+function pickTheme(k){S.theme=k;S.slot=0;render();saveProgress();}
+function startGo(){const sel=$("#nameSel");if(!sel||!sel.value){toast("이름을 골라 주세요");return;}S.name=sel.value;
+  const p=loadProgress();
+  if(p&&p.step>0){
+    if(p.theme&&THEMES[p.theme])S.theme=p.theme;
+    S.slot=p.slot||0;S.editing=p.editing||1;S.seeds=p.seeds||0;
+    S.draft1=p.draft1||{};S.draft2=p.draft2||{};S.rubric=p.rubric||{};S.result=null;
+    $("#seeds").textContent="🌱 "+S.seeds;
+    toast("지난번에 하던 곳부터 이어서 해요");
+    setStep(Math.min(p.step,STEPS.length-1));return;
+  }
+  go(1);}
+/* 1) 낱말 만나기 — Guard로 생각을 깨운 뒤 낱말 공개 */
+function stDiscover(m){
+  const t=th();
+  m.innerHTML=`${buddy("Let's wake up our thinking!","생각을 먼저 깨워 볼까요?")}
+  <div class="h1">낱말 만나기 📖</div>${inquiryBar()}
+  <div class="center" id="discBody">
+    <div style="font-size:22px;color:var(--ink-soft)">잠깐 멈추고 생각한 뒤, 낱말이 나타나요.</div>
+    <button class="btn plum" onclick="startDiscover()">👀 생각 깨우기 시작</button>
+  </div>
+  <div class="nav"><button class="btn soft" onclick="go(-1)">◀ 이전</button><span id="dnext"></span></div>`;
+}
+function startDiscover(){
+  runGuard(()=>{
+    const t=th();
+    $("#discBody").innerHTML=`
+      <div class="words">${t.words.map((w,i)=>`<button class="word" id="wd${i}" onclick="sayWord(${i})"><div class="w en">${w[0]}</div><div class="k">${w[1]}</div><div class="ex en">${w[2]||""}</div></button>`).join("")}</div>
+      <div style="font-size:19px;color:var(--ink-soft)">낱말을 눌러 발음을 듣고 따라 말해요.</div>`;
+    const dn=$("#dnext");if(dn)dn.innerHTML='<button class="btn" onclick="go(1)">문장 만들러 가기 ▶</button>';
+  });
+}
+function sayWord(i){const w=th().words[i];const el=document.getElementById("wd"+i);if(el){el.classList.add("open");el.style.borderColor="var(--sage)";}grow(0);speakText(w[0]);setTimeout(()=>speakText(w[2]||w[0]),700);}
+/* 2) 문장 만들기 — 낱말을 문장으로(구두 리허설, 문단의 WHAT 씨앗) */
+function stBuild(m){
+  const t=th();const fr=t.frame;const cur=fr.slots[S.slot];
+  const sent=fr.en.replace("___",cur[0]);const sko=fr.ko.replace("___",cur[1]);
+  m.innerHTML=`${buddy("Say it out loud!","소리 내어 말해 볼까요?")}
+  <div class="h1">문장 만들기 🧱</div>${inquiryBar()}
+  <div class="center">
+    <div class="bigsent"><div class="en" id="bs">${sent}</div><div class="ko" id="bsk">${sko}</div></div>
+    <div class="slots">${fr.slots.map((s,i)=>`<button class="slotb ${i===S.slot?'sel':''}" onclick="pickSlot(${i})">${s[0]}</button>`).join("")}</div>
+    <button class="btn sky sm" onclick="speakText($('#bs').textContent)">🔊 듣고 따라 말하기</button>
+    <div style="font-size:19px;color:var(--ink-soft)">이 문장이 곧 내 문단의 첫 줄(WHAT)이 돼요.</div>
+  </div>
+  <div class="nav"><button class="btn soft" onclick="go(-1)">◀ 이전</button><button class="btn" onclick="go(1)">문단 쓰러 가기 ▶</button></div>`;
+  autoSpeak(sent);
+}
+function pickSlot(i){S.slot=i;const t=th();const c=t.frame.slots[i];$("#bs").textContent=t.frame.en.replace("___",c[0]);$("#bsk").textContent=t.frame.ko.replace("___",c[1]);speakText($("#bs").textContent);document.querySelectorAll(".slotb").forEach((b,j)=>b.classList.toggle("sel",j===i));saveProgress();}
+/* 3) 문단 쓰기 — WHAT/WHY/HOW 비계 + 규칙기반 성장 피드백 + 다시 쓰기 */
+function seedSentence(){const t=th();const c=t.frame.slots[S.slot];return t.frame.en.replace("___",c[0]);}
+function stWrite(m){
+  const t=th();
+  const draft=(S.editing===2?S.draft2[S.theme]:S.draft1[S.theme])||"";
+  m.innerHTML=`${buddy("Write your own paragraph!","내 생각을 문단으로 써 봐요!")}
+  <div class="h1">문단 쓰기 ✍️ ${S.editing===2?'<span style="font-size:20px;color:var(--sage)">— 다시 쓰기</span>':''}</div>${inquiryBar()}
+  <div class="center">
+    <div class="scaf">${t.scaffold.map(s=>`<div class="scafc"><div class="scaft">${s.t}</div><div class="scafq">${s.q}</div><button class="chip" onclick="addHint('${s.hint.replace(/'/g,"\\'")}')">＋ ${s.hint.trim()}…</button></div>`).join("")}</div>
+    <textarea class="para" id="para" placeholder="세 칸(WHAT·WHY·HOW)을 이어 나만의 이야기를 영어 문단으로 써 보세요." oninput="wcount()">${esc(draft)}</textarea>
+    <div class="wtools">
+      <span class="count2" id="wc"></span>
+      <button class="btn sky sm" onclick="speakText($('#para').value)">🔊 내 글 듣기</button>
+      <button class="btn sm" id="evalBtn" onclick="doEval()">🌱 성장 피드백 받기</button>
+    </div>
+    <div id="fbArea"></div>
+  </div>
+  <div class="nav"><button class="btn soft" onclick="go(-1)">◀ 이전</button><span id="wnext"></span></div>`;
+  wcount();
+  if(S.result)renderFb();
+}
+function addHint(h){const p=$("#para");const v=p.value;p.value=(v?(v.replace(/\s*$/,'')+' '):'')+h;p.focus();wcount();}
+function wcount(){const p=$("#para");if(!p)return;const w=p.value.trim().split(/\s+/).filter(Boolean).length;$("#wc").textContent=w+" 낱말";if(S.editing===2)S.draft2[S.theme]=p.value;else S.draft1[S.theme]=p.value;saveProgressSoon();}
+function evaluateParagraph(text){
+  const t=(text||"").trim();
+  const sents=t.split(/[.!?]+/).map(s=>s.trim()).filter(Boolean);
+  const nSent=sents.length;
+  const why=/\bbecause\b/i.test(t);
+  const how=/\bi (will|'ll|am going to|will be)\b/i.test(t)||/\bi'll\b/i.test(t)||/\bi'm going to\b/i.test(t);
+  const what=/\bi\b/i.test(t)||/\bmy \w+/i.test(t);
+  const capOk=sents.length>0&&sents.every(s=>/^[A-Z]/.test(s));
+  const dotOk=/[.!?]\s*$/.test(t);
+  const have=[nSent>=2,what,why,how,capOk&&dotOk].filter(Boolean).length;
+  const level=have>=4?"나무":have>=3?"새싹":"씨앗";
+  const icon=level==="나무"?"🌳":level==="새싹"?"🌿":"🌱";
+  let praise= why?"이유(because)를 넣어 생각이 잘 드러났어요": how?"다짐(I will …)을 담아 계획이 분명해요": nSent>=2?"두 문장 이상으로 생각을 이어 썼어요": what?"자기 이야기로 시작을 잘 열었어요":"용기 내어 영어로 써 본 것, 그게 가장 큰 걸음이에요";
+  let nudge= !what?'먼저 "I want to be a …"처럼 내 이야기로 시작해 볼까요?': !why?'"Because I like …"로 그렇게 생각한 이유를 한 문장 더해요': !how?'"I will …"로 나의 다짐이나 계획을 더하면 문단이 완성돼요': !(capOk&&dotOk)?'첫 글자는 대문자로, 문장 끝에는 마침표(.)를 붙여 다듬어 볼까요?': nSent<3?'한 문장만 더 붙이면 더 단단한 문단이 돼요':'아주 단단한 문단이에요! 다시 읽으며 소리 내어 말해 볼까요?';
+  return {level,icon,nSent,present:{what,why,how,cap:capOk,dot:dotOk},praise,nudge};
+}
+function doEval(){
+  const p=$("#para");const v=p.value.trim();
+  if(v.split(/\s+/).filter(Boolean).length<3){toast("세 낱말 이상 써 볼까요?");return;}
+  if(S.editing===2)S.draft2[S.theme]=p.value; else S.draft1[S.theme]=p.value;
+  S.result=evaluateParagraph(v);grow(2);saveProgress();
+  renderFb();
+  gas("saveRecord",{data:{날짜:nowStr(),이름:S.name,활동:S.editing===2?"문단 다시 쓰기":"문단 쓰기",단원:S.theme,성장단계:S.result.level,음성텍스트:v,음성파일URL:""}});
+}
+function renderFb(){
+  const r=S.result;const pr=r.present;
+  const chips=[["WHAT",pr.what],["WHY",pr.why],["HOW",pr.how],["대문자·마침표",pr.cap&&pr.dot]];
+  $("#fbArea").innerHTML=`<div class="fb">
+    <div class="fblvl">${r.icon} <b>${r.level}</b> 단계까지 자랐어요</div>
+    <div class="fbrow">잘한 점 — <b>${r.praise}</b>.</div>
+    <div class="tags">${chips.map(c=>`<span class="tag ${c[1]?'on':''}">${c[1]?'✓':'·'} ${c[0]}</span>`).join("")}</div>
+    <div class="fbnudge">🌱 다음 걸음 — ${r.nudge}</div>
+  </div>`;
+  const nx=$("#wnext");
+  if(S.editing===1){
+    nx.innerHTML=`<button class="btn plum" onclick="startRewrite()">✏️ 피드백 보고 다시 쓰기</button>`;
+  }else{
+    nx.innerHTML=`<button class="btn" onclick="go(1)">성장 체크로 ▶</button>`;
+  }
+}
+function startRewrite(){
+  S.draft1[S.theme]=$("#para").value;   // 첫 글 보존
+  S.editing=2;
+  if(!S.draft2[S.theme])S.draft2[S.theme]=S.draft1[S.theme];
+  S.result=null;render();
+  toast("피드백을 보며 한 번 더 다듬어요 ✨");
+}
+/* 4) 성장 체크 — 자기 루브릭 + 전·후 비교 */
+const RUBRIC=[["what","중심 생각(WHAT)을 썼나요?"],["why","그렇게 생각한 이유(WHY)를 적었나요?"],["how","다짐이나 계획(HOW)이 있나요?"],["form","첫 글자 대문자와 마침표를 지켰나요?"]];
+function stReflect(m){
+  const before=S.draft1[S.theme]||"";const after=S.draft2[S.theme]||S.draft1[S.theme]||"";
+  m.innerHTML=`${buddy("How did you grow?","오늘 얼마나 자랐나요?")}
+  <div class="h1">성장 체크 🌳</div>
+  <div class="center">
+    <div class="cmp">
+      <div class="cmpc"><div class="cmpl">처음 쓴 글</div><div class="cmpt en">${before?esc(before):'<span style="color:var(--ink-soft)">(없어요)</span>'}</div></div>
+      <div class="cmpc after"><div class="cmpl">다시 쓴 글</div><div class="cmpt en">${after&&after!==before?esc(after):'<span style="color:var(--ink-soft)">다시 쓰기로 더 다듬어 볼까요?</span>'}</div></div>
+    </div>
+    <div style="font-size:20px">내 글을 스스로 점검해요 (등수가 아니라, 나의 성장)</div>
+    <div class="rubric">${RUBRIC.map(r=>`<button class="rub ${S.rubric[r[0]]?'on':''}" onclick="toggleRub('${r[0]}')"><span class="lt"></span>${r[1]}</button>`).join("")}</div>
+    <button class="btn" onclick="finishReflect()">🌱 오늘의 성장 저장하기</button>
+  </div>
+  <div class="nav"><button class="btn soft" onclick="S.editing=2;go(-1)">◀ 다시 쓰기</button><span></span></div>`;
+}
+function toggleRub(k){S.rubric[k]=!S.rubric[k];const els=document.querySelectorAll(".rub");RUBRIC.forEach((r,i)=>{if(r[0]===k)els[i].classList.toggle("on",S.rubric[k]);});saveProgress();}
+async function finishReflect(){
+  const checked=Object.values(S.rubric).filter(Boolean).length;
+  await gas("saveRecord",{data:{날짜:nowStr(),이름:S.name,활동:"성장 체크",단원:S.theme,처음글:S.draft1[S.theme]||"",다시쓴글:S.draft2[S.theme]||"",자기점검:checked+"/4"}});
+  celebrate();grow(3);if(!connected())clearProgress();
+  const m=$("#main");
+  m.innerHTML=`<div class="center">
+    <div style="font-size:78px">🌳</div>
+    <div class="h1">${S.name}님, 오늘의 성장을 남겼어요!</div>
+    <div class="sub" style="max-width:640px;text-align:center">낱말에서 문장으로, 문장에서 <b>나의 문단</b>으로 자랐어요. 처음 쓴 글과 다시 쓴 글을 견주며 '지난번의 나'보다 자란 걸 확인했어요 🌱</div>
+    <button class="btn" onclick="restart()">다른 주제 · 다른 친구 ▶</button>
+  </div>`;
+}
+function restart(){S.editing=1;S.result=null;S.rubric={};S.slot=0;setStep(0);}
+/* buddy / 설정 */
+const MASCOT='<svg viewBox="0 0 100 100" class="mascotSvg"><path d="M50 24 C50 10 62 6 68 12 C68 22 56 26 50 26Z" fill="#7FB069"/><rect x="48" y="22" width="4" height="12" fill="#7FB069"/><circle cx="50" cy="62" r="32" fill="#FCE08A"/><circle cx="42" cy="58" r="5" fill="#5A4632"/><circle cx="58" cy="58" r="5" fill="#5A4632"/><circle cx="43.6" cy="56.5" r="1.6" fill="#fff"/><circle cx="59.6" cy="56.5" r="1.6" fill="#fff"/><path d="M44 70 Q50 76 56 70" stroke="#5A4632" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
+function buddy(en,ko){return `<div class="buddy">${MASCOT}<div class="bubble"><div class="ben en">${en}</div><div class="bko">${ko}</div><button class="bspk" onclick="speakText('${en.replace(/'/g,"\\'")}')">🔊</button></div></div>`;}
+function openSettings(){$("#gasInput").value=GAS_URL;if(GAS_URL){$("#linkArea").style.display="block";$("#linkOut").value=entryLink();}$("#overlay").classList.add("show");}
+function closeSettings(){$("#overlay").classList.remove("show");}
+function saveSettings(){GAS_URL=$("#gasInput").value.trim();lsSet("es6_gas",GAS_URL);if(GAS_URL){$("#linkArea").style.display="block";$("#linkOut").value=entryLink();}toast(GAS_URL?"연결했어요. 이름을 다시 불러와요.":"연결을 비웠어요");if(S.step===0)render();}
+renderProg();render();
+</script>
+</body>
+</html>
