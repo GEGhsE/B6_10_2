@@ -219,10 +219,27 @@ let speakerOn=true;
 function toggleSpk(){speakerOn=!speakerOn;var b=$("#spk");if(b)b.textContent=speakerOn?"🔊":"🔇";if(!speakerOn&&"speechSynthesis" in window)speechSynthesis.cancel();}
 function autoSpeak(t){if(speakerOn)speakText(t);}
 /* GAS */
+function gasScriptCall(req){
+  /* 다른 주소에서 열린 화면이 시트와 주고받는 통로 (브라우저 제한을 피해 script 태그로 요청) */
+  return new Promise(res=>{
+    const cb="__esCb"+Date.now()+"_"+Math.floor(Math.random()*1e6);
+    const s=document.createElement("script");
+    let done=false;
+    function cleanup(){try{delete window[cb];}catch(e){window[cb]=undefined;}if(s.parentNode)s.parentNode.removeChild(s);}
+    window[cb]=function(j){if(done)return;done=true;cleanup();res(j&&j.success?j.data:null);};
+    s.onerror=function(){if(done)return;done=true;cleanup();res(null);};
+    setTimeout(function(){if(done)return;done=true;cleanup();res(null);},20000);
+    const qs=Object.keys(req).map(k=>encodeURIComponent(k)+"="+encodeURIComponent(typeof req[k]==="object"?JSON.stringify(req[k]):req[k])).join("&");
+    s.src=GAS_URL+(GAS_URL.indexOf("?")<0?"?":"&")+qs+"&callback="+cb;
+    document.body.appendChild(s);
+  });
+}
 async function gas(action,payload){
   const req=Object.assign({action},payload||{});
   if(IN_APP){return new Promise(res=>{try{google.script.run.withSuccessHandler(j=>res(j&&j.success?j.data:null)).withFailureHandler(()=>res(null)).api(req);}catch(e){res(null);}});}
   if(!GAS_URL){if(action==="saveRecord")toast("선생님이 구글 시트를 연결하면 저장돼요");return null;}
+  let size=0;try{size=JSON.stringify(req).length;}catch(e){size=0;}
+  if(size<1500){const r1=await gasScriptCall(req);if(r1!==null)return r1;}
   try{const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(req)});const j=await r.json();return j.success?j.data:null;}catch(e){return null;}}
 /* 시트에서 주제·낱말·문장틀을 불러와요(시트가 비어 있으면 앱 기본 내용을 그대로 사용) */
 let THEMES_SYNCED=false;
@@ -434,6 +451,37 @@ function openSettings(){$("#gasInput").value=GAS_URL;if(GAS_URL){$("#linkArea").
 function closeSettings(){$("#overlay").classList.remove("show");}
 function saveSettings(){GAS_URL=$("#gasInput").value.trim();lsSet("es6_gas",GAS_URL);if(GAS_URL){$("#linkArea").style.display="block";$("#linkOut").value=entryLink();}toast(GAS_URL?"연결했어요. 이름을 다시 불러와요.":"연결을 비웠어요");if(S.step===0)render();}
 renderProg();render();
+</script>
+<script>
+/* 체험 모드 안내 배너 (전 앱 일관) */
+(function () {
+  function isDemo() {
+    try {
+      if (/[#&]c=/.test(location.hash || '')) return false;
+      for (var j = 0; j < localStorage.length; j++) {
+        var k = localStorage.key(j) || '';
+        if (/exec|gasurl|serverurl|sheet_api|gas_exec|appserverurl|endpoint/i.test(k) && localStorage.getItem(k)) return false;
+      }
+      return true;
+    } catch (e) { return true; }
+  }
+  function show() {
+    if (document.getElementById('__demoBar')) return;
+    if (!isDemo()) return;
+    var bar = document.createElement('div');
+    bar.id = '__demoBar';
+    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#1f2937;color:#fff;font-size:13px;line-height:1.45;padding:9px 38px calc(9px + env(safe-area-inset-bottom)) 14px;text-align:center;font-family:sans-serif;box-shadow:0 -2px 10px rgba(0,0,0,0.25);';
+    bar.innerHTML = '체험 모드예요 · 활동 기록은 이 기기에만 저장돼요(이어하기 가능). 선생님이 구글 시트를 연결하면 시트에 저장됩니다.';
+    var x = document.createElement('button');
+    x.type = 'button'; x.setAttribute('aria-label', '닫기'); x.textContent = '\u2715';
+    x.style.cssText = 'position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#fff;font-size:16px;line-height:1;cursor:pointer;padding:6px;';
+    x.onclick = function () { document.body.classList.remove('has-demo-bar'); try { bar.remove(); } catch (e) { bar.style.display = 'none'; } };
+    bar.appendChild(x);
+    document.body.appendChild(bar);
+    document.body.classList.add('has-demo-bar');
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', show); } else { show(); }
+})();
 </script>
 </body>
 </html>
